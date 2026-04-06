@@ -1,11 +1,12 @@
 /*
- * HelloApp.java - A simple Java application that extends HelloAppUC1 and UC2
- * by accepting a user's name as a command-line argument and displaying
- * a personalized greeting. If no name is provided, defaults to "World".
+ * HelloApp.java - A simple Java application that extends UC3
+ * by accepting multiple names as command-line arguments and displaying
+ * personalized greetings. If no names are provided, defaults to "World".
  *
  * UC 1: Display "Hello World"
  * UC 2: Display User Name
  * UC 3: Default to "World" if no name provided
+ * UC 4: Display multiple names if provided
  *
  * @author Developer Name
  * @version 1.0
@@ -17,8 +18,15 @@ public class HelloApp {
         // UC1: Always display "Hello World"
         System.out.println("Hello World");
 
-        // UC2 + UC3: Display user name or default to "World"
-        String name = (args.length > 0) ? args[0] : "World";
-        System.out.println("Hello, " + name + "!");
+        // UC2 + UC3 + UC4: Display names or default to "World"
+        if (args.length > 0) {
+            // Loop through all arguments and greet each one
+            for (String name : args) {
+                System.out.println("Hello, " + name + "!");
+            }
+        } else {
+            // Default case
+            System.out.println("Hello, World!");
+        }
     }
 }
